@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="LEZZET - Michelin Star Restaurant | Fine Dining Experience">
+    <meta name="keywords" content="restaurant, fine dining, michelin star, luxury dining">
+    <meta name="author" content="LEZZET">
+    
+    <title>LEZZET | Michelin Star Restaurant - Fine Dining Experience</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Premium Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-ring"></div>
+        <div class="loader-text">LEZZET</div>
+        <div class="loader-subtitle">Michelin Star Experience</div>
+        <div class="loader-progress">
+            <div class="loader-progress-bar" id="progressBar"></div>
+        </div>
+        <div class="loader-percentage" id="loaderPercentage">0%</div>
+        <div class="loader-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <button class="floating-book" id="floatingBookBtn" aria-label="Book a Table">
+        <i class="fas fa-calendar-alt"></i>
+        <span class="floating-tooltip">Book a Table</span>
+    </button>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-utensils"></i>
+            LEZZET
+            <span class="logo-star">⭐</span>
+        </div>
+        
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search for dishes...">
+            <button id="clearSearch" class="clear-search" style="display: none;"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#home" class="active-link">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#chef">Chef</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="cart-btn" id="cartBtn" aria-label="Shopping Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <span class="mobile-logo">LEZZET</span>
+            <button class="close-mobile-menu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#chef">Chef</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section with Video Fallback -->
+    <section id="home" class="hero">
+        <video autoplay muted loop playsinline class="hero-video" poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600">
+            <source src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down">
+                <i class="fas fa-star"></i> Michelin Star Dining <i class="fas fa-star"></i>
+            </div>
+            <h1 class="hero-title" data-aos="fade-up">
+                Discover The Art<br>
+                Of Fine Dining
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Experience culinary excellence crafted by world-renowned chefs 
+                with the finest ingredients from around the globe.
+            </p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="200">
+                <button class="btn-primary" onclick="openReservation()">
+                    <i class="fas fa-calendar-alt"></i> Book Your Table
+                </button>
+                <button class="btn-secondary" onclick="scrollToSection('menu')">
+                    <i class="fas fa-utensil-spoon"></i> Explore Menu
+                </button>
+            </div>
+            
+            <div class="hero-scroll" data-aos="fade-up" data-aos-delay="300">
+                <span>Scroll Down</span>
+                <i class="fas fa-arrow-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="stats">
+        <div class="stat-card" data-aos="fade-up">
+            <div class="stat-icon"><i class="fas fa-smile"></i></div>
+            <div class="stat-number" id="stat1">0</div>
+            <p class="stat-label">Happy Customers</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+            <div class="stat-number" id="stat2">0</div>
+            <p class="stat-label">International Awards</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-icon"><i class="fas fa-medal"></i></div>
+            <div class="stat-number" id="stat3">0</div>
+            <p class="stat-label">Michelin Mentions</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-number" id="stat4">0</div>
+            <p class="stat-label">Satisfaction Rate</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Premium Selection</span>
+            <h2 class="section-title">Signature <span class="gold-text">Menu</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="filters" data-aos="fade-up">
+            <button class="filter-btn active" data-filter="all">All Dishes</button>
+            <button class="filter-btn" data-filter="Steak">Steak</button>
+            <button class="filter-btn" data-filter="Pasta">Pasta</button>
+            <button class="filter-btn" data-filter="Seafood">Seafood</button>
+            <button class="filter-btn" data-filter="Dessert">Dessert</button>
+        </div>
+        
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Chef Section with Awards Timeline -->
+    <section id="chef" class="chef-section">
+        <div class="chef-container">
+            <div class="chef-image" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=600" alt="Executive Chef Marco Bellini">
+                <div class="chef-badge">
+                    <i class="fas fa-certificate"></i> 25+ Years Excellence
+                </div>
+                <div class="chef-signature">
+                    <img src="https://www.pngall.com/wp-content/uploads/5/Signature-PNG-File.png" alt="Signature">
+                </div>
+            </div>
+            <div class="chef-content" data-aos="fade-left">
+                <span class="chef-tag"><i class="fas fa-crown"></i> Executive Chef</span>
+                <h2>Marco Bellini</h2>
+                <p class="chef-quote">"Cooking is an art, and every plate is a canvas waiting to tell a story of passion, precision, and perfection."</p>
+                <p>With over two decades of culinary mastery and 3 Michelin stars across his career, Chef Marco brings an unparalleled passion for gastronomic innovation. His philosophy combines traditional techniques with contemporary artistry, creating unforgettable dining experiences.</p>
+                
+                <!-- Awards Timeline -->
+                <div class="chef-awards-timeline">
+                    <h4><i class="fas fa-trophy"></i> Awards & Recognition</h4>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2026</div>
+                            <div class="timeline-content">Michelin Star <span>- 3rd Consecutive Year</span></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2024</div>
+                            <div class="timeline-content">Best Chef Award <span>- World's 50 Best</span></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2022</div>
+                            <div class="timeline-content">Culinary Excellence <span>- International Guild</span></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2020</div>
+                            <div class="timeline-content">Global Food Summit <span>- Innovation Award</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chef-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Masonry Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Visual Journey</span>
+            <h2 class="section-title">Our <span class="gold-text">Gallery</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="gallery-masonry" id="galleryGrid"></div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Client Stories</span>
+            <h2 class="section-title">What They <span class="gold-text">Say</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="swiper testimonials-slider" data-aos="fade-up">
+            <div class="swiper-wrapper" id="testimonialsWrapper"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="instagram-feed">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag"><i class="fab fa-instagram"></i> Follow Us</span>
+            <h2 class="section-title">Instagram <span class="gold-text">Moments</span></h2>
+            <div class="section-divider"></div>
+            <p class="insta-handle">@lezzet.michelin</p>
+        </div>
+        <div class="insta-grid" id="instaGrid"></div>
+    </section>
+
+    <!-- Google Maps & Contact -->
+    <section id="contact" class="contact-section">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Visit Us</span>
+            <h2 class="section-title">Location & <span class="gold-text">Hours</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info" data-aos="fade-right">
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Address</h4>
+                    <p>123 Luxury Avenue, Downtown, NYC</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Phone</h4>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>reservations@lezzet.com</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Opening Hours</h4>
+                    <p>Mon-Fri: 12PM - 11PM<br>Sat-Sun: 1PM - 12AM</p>
+                </div>
+            </div>
+            
+            <div class="map-container" data-aos="fade-left">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bb77481%3A0x5c8e7d5b7b8e7d5b!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2seg!4v1699999999999!5m2!1sen!2seg" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container" data-aos="zoom-in">
+            <i class="fas fa-envelope-open-text"></i>
+            <h3>Subscribe to Our Newsletter</h3>
+            <p>Get exclusive offers, chef's specials, and event invitations</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsEmail" placeholder="Enter your email address">
+                <button onclick="subscribeNewsletter()">Subscribe <i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3><i class="fas fa-utensils"></i> LEZZET</h3>
+                <p>Fine dining redefined. Experience luxury culinary arts in an elegant atmosphere where every meal becomes a memory.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#chef">Chef</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p><i class="fas fa-clock"></i> Monday - Friday: 12PM - 11PM</p>
+                <p><i class="fas fa-clock"></i> Saturday - Sunday: 1PM - 12AM</p>
+                <p><i class="fas fa-calendar"></i> Reservations Required</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Awards</h4>
+                <p><i class="fas fa-star"></i> Michelin Star 2024-2026</p>
+                <p><i class="fas fa-trophy"></i> World's 50 Best Restaurants</p>
+                <p><i class="fas fa-medal"></i> AAA Five Diamond Award</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 LEZZET - Michelin Star Restaurant. All rights reserved.</p>
+            <p class="footer-credits">Crafted with <i class="fas fa-heart"></i> for extraordinary dining experiences</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-amount">$<span id="cartTotal">0</span></span>
+            </div>
+            <button class="btn-primary checkout-btn" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Premium Reservation Modal -->
+    <div id="resModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-check"></i> Reserve Your Table</h3>
+                <button class="close-modal" onclick="closeResModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="resName" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="resEmail" placeholder="Email Address">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="resPhone" placeholder="Phone Number">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="resDate">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-clock"></i>
+                        <input type="time" id="resTime">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-users"></i>
+                    <select id="resGuests">
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4 Guests</option>
+                        <option>5+ Guests</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-comment"></i>
+                    <textarea id="resSpecial" placeholder="Special requests (allergies, occasions, etc.)" rows="3"></textarea>
+                </div>
+                <button class="btn-primary" onclick="confirmReservation()">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal (Luxury Booking Confirmation) -->
+    <div id="successModal" class="modal success-modal">
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Reservation Confirmed!</h2>
+            <p>Thank you for choosing LEZZET. A confirmation email has been sent to your inbox.</p>
+            <div class="success-details" id="successDetails"></div>
+            <button class="btn-primary" onclick="closeSuccessModal()">Continue Exploring <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
